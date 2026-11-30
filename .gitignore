@@ -1,0 +1,5 @@
+# Sauvegardes locales avant chaque changement (pas dans le dépôt)
+versions/
+# Fichiers temporaires de Python
+__pycache__/
+*.pyc

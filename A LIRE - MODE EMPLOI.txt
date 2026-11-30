@@ -1,0 +1,94 @@
+CONDOR3 ADD-ON LINKER - MODE D'EMPLOI
+=====================================
+Créé le 30/11/2026 (nom d'origine : Gestionnaire d'add-ons). Dossier : C:\Mes Documents\CONDOR\Condor3 Add-on Linker
+
+UNE SEULE FONCTION : choisir « Condor d'origine » ou un add-on, et l'appliquer d'un clic.
+
+
+1. LE PRINCIPE
+--------------
+- Condor reste dans son dossier (C:\Condor3).
+- Les add-ons sont rangés AILLEURS, dans la bibliothèque : un dossier par add-on, qui reproduit
+  l'arborescence de Condor. Exemples :
+      Add-ons Condor\Overlay Condor\LibOVR.dll
+      Add-ons Condor\Overlay Condor\LibOVR_original.dll
+      Add-ons Condor\condor3-mod\D3DX.dll
+      Add-ons Condor\condor3-mod\Effects\fx\...
+      Add-ons Condor\Mon paysage\Landscapes\MonPaysage\...
+- ACTIVER un add-on : l'outil pose dans Condor des LIENS SYMBOLIQUES vers les fichiers de
+  l'add-on. Si Condor a déjà un fichier à cet endroit (ex. LibOVR.dll), l'original est d'abord
+  copié dans la réserve « Condor originaux » et vérifié (empreinte), puis retiré de Condor.
+  Un dossier qui n'existe pas dans Condor (ex. un nouveau paysage) = un seul lien de dossier.
+- CONDOR D'ORIGINE : tous les liens sont enlevés, les VRAIS fichiers d'origine sont remis en
+  place (pas de lien), puis vérifiés par empreinte. Le dossier redevient exactement celui
+  d'origine pour les fichiers touchés.
+- La vérification ne relit que les fichiers touchés par les add-ons : c'est rapide.
+
+2. UTILISATION
+--------------
+- Lancer : double-clic sur « Condor3 Add-on Linker.bat ».
+- Premier lancement : choisir les 3 dossiers (Condor, réserve « Condor originaux »,
+  bibliothèque d'add-ons). La réserve et la bibliothèque doivent être HORS du dossier Condor.
+- Ajouter un add-on : « Ajouter un add-on depuis un dossier… » (le dossier doit déjà être rangé
+  comme le dossier de Condor), ou le copier soi-même dans la bibliothèque puis « Actualiser ».
+- Changer de version : choisir dans la liste, puis « Appliquer » (Condor FERMÉ).
+- En haut : vert = « Condor d'origine — prêt pour le vol en ligne » ;
+  orange = « Add-on actif — vol en SOLO seulement ».
+
+3. L'AVERTISSEMENT AU LANCEMENT DE CONDOR
+-----------------------------------------
+- Quand un add-on est activé, un petit veilleur démarre. S'il voit Condor se lancer, il affiche
+  une fenêtre d'avertissement (elle ne change rien, et ne prend pas le clavier à Condor).
+- « J'ai compris » : le veilleur s'éteint. « Condor d'origine » remis : il s'éteint aussi.
+  Avec Condor d'origine, rien ne tourne en arrière-plan.
+- LIMITE : après un redémarrage du PC avec un add-on actif, le veilleur ne revient que quand on
+  ouvre Condor3 Add-on Linker. Le plus sûr : remettre Condor d'origine après chaque séance d'essais.
+- Si on oublie : quitter Condor, remettre « Condor d'origine », relancer le vol.
+
+3 bis. ⚙ RÉGLAGES (roue crantée, en haut à droite)
+--------------------------------------------------
+- DOSSIERS : les trois dossiers, et « Changer les dossiers… » (Condor d'origine d'abord).
+- DÉVELOPPEMENT : « En Condor d'origine : originaux en liens vers la réserve (essai) ».
+  Décoché (conseillé) : les VRAIS fichiers d'origine sont remis dans Condor.
+  Coché : les originaux touchés par les add-ons restent des liens vers la réserve (rien n'est
+  recopié). Le contenu est identique, mais ce sont des liens : un anti-triche pourrait le voir.
+  L'état en haut devient orange : « Condor d'origine EN LIENS (essai) — vol en solo conseillé ».
+  Pour le vol en ligne : décocher, et accepter « Appliquer maintenant ».
+
+3 ter. MISES À JOUR DE CONDOR OU DU HANGAR
+-----------------------------------------
+- À l'ouverture de Condor3 Add-on Linker et à chaque « Vérifier », l'outil compare les originaux de sa
+  réserve aux fichiers de Condor. S'ils ont changé (ou disparu), il le DIT et DEMANDE :
+  « Accepter ces nouvelles versions comme fichiers d'origine ? ».
+  Oui : la réserve est mise à jour toute seule (copie vérifiée). Non : rien ne change, la
+  question reviendra. Il ne décide jamais seul.
+- Une ancienne version d'un fichier supprimé par la mise à jour est gardée dans la réserve
+  sous le nom « ….ancien ».
+
+4. À SAVOIR
+-----------
+- Condor doit être fermé pour changer de version (l'outil refuse sinon).
+- Windows : le « Mode développeur » doit rester activé (Paramètres > Système > Espace
+  développeurs). Activé le 30/11/2026.
+- METTRE À JOUR CONDOR OU LE HANGAR : toujours en « Condor d'origine » (de préférence avec les
+  vrais fichiers, réglage « Développement » décoché). Voir 3 ter.
+- Retour arrière de l'outil lui-même : dossier « versions » (copies avant chaque changement).
+- Overlay Condor : ne plus utiliser ses boutons « Installer / mettre à jour » et « Tout remettre
+  d'origine » (onglet Avancé) en même temps que le gestionnaire : ils écrivent directement dans
+  Condor. Pour l'add-on « Overlay Condor », mettre dans son dossier : LibOVR.dll (celle
+  d'Overlay Condor : Overlay VR\vr\build\libovr\LibOVR.dll) et LibOVR_original.dll (copie de la
+  LibOVR.dll d'origine de Condor, que la DLL d'Overlay charge).
+- condor3-mod (trueToastedCode) : à télécharger soi-même. Ne marche qu'avec Condor 3.1.0, et
+  contient des fonctions capables d'écrire dans la mémoire de Condor : vol en SOLO seulement.
+- Un add-on installé à la main (sans l'outil) est signalé par « Vérifier ».
+
+5. SECOURS ET RETOUR ARRIÈRE
+----------------------------
+- « REMETTRE CONDOR D'ORIGINE.bat » : fait la même chose que « Condor d'origine », sans
+  fenêtre.
+- Après un plantage ou une coupure pendant un changement : au lancement suivant, l'outil
+  propose de tout remettre d'origine.
+- Les originaux sont aussi dans la réserve « Condor originaux » (avec empreintes.json et
+  etat.json, le journal des opérations) : on peut les recopier à la main dans C:\Condor3.
+- Supprimer l'outil : remettre « Condor d'origine », puis supprimer ce dossier et
+  %APPDATA%\Condor3AddonLinker (et l'ancien %APPDATA%\GestionnaireAddonsCondor). Condor n'est plus touché.
