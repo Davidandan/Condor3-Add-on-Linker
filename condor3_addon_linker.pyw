@@ -99,12 +99,16 @@ class App:
         root.geometry(f"{int(760 * k)}x{int(620 * k)}")
         cfg = moteur.load_config()
         if cfg is None:
+            # Premier lancement : seule la fenêtre des dossiers est visible (avant, la fenêtre
+            # principale, encore vide, s'affichait en noir à côté)
+            root.withdraw()
             s = Setup(root, None)
             root.wait_window(s)
             cfg = moteur.load_config()
             if cfg is None:
                 root.destroy()
                 return
+            root.deiconify()
         self.m = moteur.Manager(cfg)
         self._build()
         self.refresh()
